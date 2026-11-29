@@ -1777,3 +1777,79 @@ body.light-backdrop .about-modal-note {
     .about-modal-copy br { display: none; }
     .about-modal-copy p { text-wrap: balance; }
 }
+
+/* ===== Paste all of this at the very END of style.css ===== */
+
+/* About popup: on narrow phones, ignore the manual line breaks and let text wrap evenly */
+@media (max-width: 480px) {
+    .about-modal-copy br { display: none; }
+    .about-modal-copy p { text-wrap: balance; }
+}
+
+/* ---------- Closed cover: keep all text inside the gold frame ---------- */
+.front-cover-outer > .mb-3.gold-foil-text {
+    text-wrap: balance;
+}
+
+@media (max-width: 768px) {
+    .front-cover-outer > .px-4 {
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
+    }
+
+    .front-cover-outer p.gold-foil-text.italic {
+        letter-spacing: 0 !important;
+        text-wrap: balance;
+    }
+
+    .front-cover-outer > .mb-3.gold-foil-text {
+        max-width: 76%;
+        line-height: 1.5;
+        letter-spacing: 0.06em !important;
+    }
+}
+
+/* Very narrow phones */
+@media (max-width: 340px) and (orientation: portrait) {
+    .front-cover-outer > .mt-4 { display: none; }
+    .front-cover-outer p.gold-foil-text.italic { font-size: 0.52rem !important; }
+}
+
+/* Phones held sideways: the cover is very short, so tighten everything */
+@media (orientation: landscape) and (max-height: 500px) {
+    .front-cover-outer { padding: 15px 9% !important; }
+    .front-cover-outer > .mt-4 { display: none; }
+    .front-cover-outer > .px-4 { padding: 0; }
+    .front-cover-outer .corner-accent { width: 16px !important; height: 16px !important; }
+    .front-cover-outer .my-4 { margin-top: 4px; margin-bottom: 4px; }
+
+    .front-cover-outer p.gold-foil-text.uppercase {
+        font-size: 0.4rem !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.08em !important;
+        margin-bottom: 2px !important;
+    }
+
+    .front-cover-outer h1.gold-foil-text {
+        font-size: 0.7rem !important;
+        line-height: 1.2 !important;
+        letter-spacing: 0.04em !important;
+        margin-bottom: 0 !important;
+    }
+
+    .front-cover-outer p.gold-foil-text.italic {
+        font-size: 0.5rem !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0 !important;
+        margin-bottom: 0 !important;
+        text-wrap: balance;
+    }
+
+    .front-cover-outer > .mb-3.gold-foil-text {
+        max-width: 84%;
+        font-size: 0.38rem !important;
+        line-height: 1.4 !important;
+        letter-spacing: 0.05em !important;
+        margin-bottom: 0 !important;
+    }
+}
