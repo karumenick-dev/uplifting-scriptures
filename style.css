@@ -1771,3 +1771,9 @@ body.light-backdrop .about-modal-note {
         font-size: 0.55rem;
     }
 }
+
+/* About popup: natural line wrapping on narrow screens */
+@media (max-width: 480px) {
+    .about-modal-copy br { display: none; }
+    .about-modal-copy p { text-wrap: balance; }
+}
