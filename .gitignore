@@ -1,1 +1,14 @@
 
+# Dependencies
+node_modules/
+
+# Test coverage & logs
+coverage/
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
