@@ -967,8 +967,7 @@ body[data-theme="clean-light"] .parchment-sheet {
     overflow-x: hidden;
     padding-right: 0.25rem;
     overflow-wrap: break-word;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(138, 106, 66, 0.3) transparent;
+    scrollbar-width: none; /* hidden unless the verse is cut off (see .is-cut-off below) */
 }
 
 body[data-font="current"] .page-header-meta,
@@ -1008,9 +1007,19 @@ body[data-font="cardo"] .page-body {
 }
 
 .page-body::-webkit-scrollbar {
+    display: none;
+}
+
+/* index.js adds .is-cut-off only when part of a verse doesn't fit on the page */
+.page-body.is-cut-off {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(138, 106, 66, 0.3) transparent;
+}
+.page-body.is-cut-off::-webkit-scrollbar {
+    display: block;
     width: 4px;
 }
-.page-body::-webkit-scrollbar-thumb {
+.page-body.is-cut-off::-webkit-scrollbar-thumb {
     background: rgba(138, 106, 66, 0.35);
     border-radius: 4px;
 }

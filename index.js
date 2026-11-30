@@ -899,3 +899,44 @@ document.addEventListener('keydown', (e) => {
         setAboutModalOpen(false);
     }
 });
+
+/* ==========================================================================
+   VERSE SCROLL BAR: shown only when part of a verse doesn't fit on the page
+   ========================================================================== */
+function markCutOffVerses(bookEl) {
+    bookEl.querySelectorAll('.page-body').forEach((body) => {
+        body.classList.remove('is-cut-off'); // always measure without the scroll bar
+        const last = body.lastElementChild;
+        if (!last) return;
+
+        // Where the last line of the verse ends. Measuring this ignores the few spare
+        // pixels under the large first letter, which are not hidden text.
+        const lastTop = last.offsetParent === body ? last.offsetTop : last.offsetTop - body.offsetTop;
+        const hiddenPixels = lastTop + last.offsetHeight - body.clientHeight;
+
+        body.classList.toggle('is-cut-off', hiddenPixels > 2);
+    });
+}
+
+function initVerseScrollBar(bookEl) {
+    if (!bookEl || typeof ResizeObserver !== 'function') return;
+
+    let frame = 0;
+    const check = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => markCutOffVerses(bookEl));
+    };
+
+    // Re-check when sizes change: a new font, a turned phone or a resized window
+    const sizeWatcher = new ResizeObserver(check);
+    const watchVerses = () => {
+        bookEl.querySelectorAll('.page-body, .page-body > *').forEach((el) => sizeWatcher.observe(el));
+        check();
+    };
+
+    // Re-check when a new verse is drawn
+    new MutationObserver(watchVerses).observe(bookEl, { childList: true, subtree: true });
+    watchVerses();
+}
+
+initVerseScrollBar(document.getElementById('book'));
