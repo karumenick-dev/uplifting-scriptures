@@ -531,11 +531,24 @@ if (canvas && bookEl && toggleBtn && toggleBtnLabel) {
 
     function syncNavigationButtonStates() {
         const isOpen = bookControls.getIsOpen();
+        const canGoPrev = isOpen && currentVerseIndex > 0;
+        const canGoNext = isOpen && currentSeasonTotal > 0 && currentVerseIndex < currentSeasonTotal - 1;
         if (prevVerseBtn) {
-            prevVerseBtn.disabled = !isOpen || currentVerseIndex <= 0;
+            prevVerseBtn.disabled = !canGoPrev;
         }
         if (nextVerseBtn) {
-            nextVerseBtn.disabled = !isOpen || currentSeasonTotal <= 0 || currentVerseIndex >= currentSeasonTotal - 1;
+            nextVerseBtn.disabled = !canGoNext;
+        }
+
+        // Hand cursor on a page only when clicking it will turn to another verse.
+        // An empty value falls back to style.css: arrow when open, hand on the closed cover.
+        const leftPageEl = document.querySelector('.left-spread-page');
+        const rightPageEl = document.querySelector('.right-spread-page');
+        if (leftPageEl) {
+            leftPageEl.style.cursor = canGoPrev ? 'pointer' : '';
+        }
+        if (rightPageEl) {
+            rightPageEl.style.cursor = canGoNext ? 'pointer' : '';
         }
     }
 

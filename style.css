@@ -169,7 +169,7 @@ body.fireflies-off #firefly-canvas {
 
 /* Lifted higher when open so the bottom of the spread clears the control pills cleanly */
 .book-wrapper.is-open {
-    transform: translate3d(50%, -9%, 0) rotateX(5deg) rotateY(0deg) rotateZ(0deg);
+    transform: translate3d(50%, -9%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
     cursor: default;
 }
 
@@ -191,7 +191,7 @@ body.fireflies-off #firefly-canvas {
     }
 
     .book-wrapper.is-open {
-        transform: translate3d(50%, -16%, 0) rotateX(5deg) rotateY(0deg) rotateZ(0deg) !important;
+        transform: translate3d(50%, -16%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
     }
 
     /* Closed cover framing */
@@ -279,7 +279,7 @@ body.fireflies-off #firefly-canvas {
     }
 
     .book-wrapper.is-open {
-        transform: translate3d(50%, -28%, 0) rotateX(5deg) rotateY(0deg) rotateZ(0deg) !important;
+        transform: translate3d(50%, -28%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
     }
 
     .left-spread-page,
@@ -1848,7 +1848,7 @@ body.light-backdrop .about-modal-note {
     }
 
     .book-wrapper.is-open {
-        transform: translate3d(50%, 0, 0) rotateX(5deg) rotateY(0deg) rotateZ(0deg) !important;
+        transform: translate3d(50%, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
     }
 
     /* Smaller About button, so it doesn't sit on the open page on narrower phones */
@@ -1903,4 +1903,16 @@ body.light-backdrop .about-modal-note {
         letter-spacing: 0.05em !important;
         margin-bottom: 0 !important;
     }
+}
+
+/* ---------- Open book: only the two pages react to the mouse ----------
+   This stops the hidden front cover from blocking spots on the pages,
+   where the cursor stayed an arrow and a click could fail to turn. */
+.book-wrapper.is-open {
+    pointer-events: none;
+}
+
+.book-wrapper.is-open .left-spread-page,
+.book-wrapper.is-open .right-spread-page {
+    pointer-events: auto;
 }
