@@ -162,7 +162,7 @@ body.fireflies-off #firefly-canvas {
     height: min(64vh, 535px);
     transform-style: preserve-3d;
     will-change: transform;
-    transform: translate3d(0%, -6%, 0) rotateX(10deg) rotateY(-4deg) rotateZ(-0.5deg);
+    transform: translate3d(0%, -6%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
     transition: transform 1.65s cubic-bezier(0.28, 0.06, 0.22, 1);
     cursor: pointer;
 }
@@ -174,7 +174,7 @@ body.fireflies-off #firefly-canvas {
 }
 
 .book-wrapper.is-closing {
-    transform: translate3d(0%, -6%, 0) rotateX(10deg) rotateY(-4deg) rotateZ(-0.5deg);
+    transform: translate3d(0%, -6%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
     transition: transform 1.65s cubic-bezier(0.28, 0.06, 0.22, 1) 0.35s;
 }
 
@@ -182,11 +182,11 @@ body.fireflies-off #firefly-canvas {
     .book-wrapper {
         width: min(46vw, 200px) !important;
         height: min(38vh, 275px) !important;
-        transform: translate3d(0%, -5%, 0) rotateX(10deg) rotateY(-4deg) rotateZ(-0.5deg) !important;
+        transform: translate3d(0%, -5%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
     }
 
     .book-wrapper.is-closing {
-        transform: translate3d(0%, -5%, 0) rotateX(10deg) rotateY(-4deg) rotateZ(-0.5deg) !important;
+        transform: translate3d(0%, -5%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
         transition: transform 1.65s cubic-bezier(0.28, 0.06, 0.22, 1) 0.35s !important;
     }
 
@@ -270,11 +270,11 @@ body.fireflies-off #firefly-canvas {
     .book-wrapper {
         width: min(26vw, 215px) !important;
         height: min(46vh, 195px) !important;
-        transform: translate3d(0%, -8%, 0) rotateX(10deg) rotateY(-4deg) rotateZ(-0.5deg) !important;
+        transform: translate3d(0%, -8%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
     }
 
     .book-wrapper.is-closing {
-        transform: translate3d(0%, -8%, 0) rotateX(10deg) rotateY(-4deg) rotateZ(-0.5deg) !important;
+        transform: translate3d(0%, -8%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
         transition: transform 1.65s cubic-bezier(0.28, 0.06, 0.22, 1) 0.35s !important;
     }
 
@@ -1840,11 +1840,11 @@ body.light-backdrop .about-modal-note {
 
     .book-wrapper {
         height: min(195px, 100%) !important;
-        transform: rotateX(10deg) rotateY(-4deg) rotateZ(-0.5deg) !important;
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
     }
 
     .book-wrapper.is-closing {
-        transform: rotateX(10deg) rotateY(-4deg) rotateZ(-0.5deg) !important;
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
     }
 
     .book-wrapper.is-open {
@@ -1915,4 +1915,18 @@ body.light-backdrop .about-modal-note {
 .book-wrapper.is-open .left-spread-page,
 .book-wrapper.is-open .right-spread-page {
     pointer-events: auto;
+}
+
+/* Closed book: straight spine and a clean edge beside it.
+   The open book keeps the angled spine, because straightening it there removes the white stripe. */
+.book-spine {
+    transition: transform 0.6s ease;
+}
+
+.book-wrapper:not(.is-open) .book-spine {
+    transform: translateZ(-14px) rotateY(0deg);
+}
+
+.book-wrapper:not(.is-open) .front-cover-outer {
+    left: -1px;
 }
