@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CUSTOM VARIABLES & ATMOSPHERIC BACKGROUND
+   1. DESIGN TOKENS, THEMES, BACKGROUNDS & READING FONTS
    ========================================================================== */
 :root {
     --leather-dark: #1d0c09;
@@ -15,13 +15,81 @@
     --ink-muted: #574d46;
 }
 
+/* Page Color Schemes (defined on body so both pages and modals can read them) */
+body,
+body[data-theme="warm-parchment"] {
+    --page-bg: #fbf6ea;
+    --page-bg-edge: #efe4cc;
+    --page-ink: #241b14;
+    --page-muted: #695847;
+    --page-heading: #422014;
+    --page-rule: rgba(138, 106, 66, 0.25);
+}
+
+body[data-theme="soft-sepia"] {
+    --page-bg: #f3e8d2;
+    --page-bg-edge: #e2d1b0;
+    --page-ink: #2c2118;
+    --page-muted: #6e5b47;
+    --page-heading: #4a2c18;
+    --page-rule: rgba(120, 92, 56, 0.28);
+}
+
+body[data-theme="dark-mode"] {
+    --page-bg: #1c1815;
+    --page-bg-edge: #120f0d;
+    --page-ink: #ede4d3;
+    --page-muted: #b3a48e;
+    --page-heading: #f5d78e;
+    --page-rule: rgba(212, 175, 55, 0.24);
+}
+
+body[data-theme="clean-light"] {
+    --page-bg: #ffffff;
+    --page-bg-edge: #f5f6f8;
+    --page-ink: #18181b;
+    --page-muted: #52525b;
+    --page-heading: #1e293b;
+    --page-rule: rgba(100, 116, 139, 0.22);
+}
+
+/* Reading Font Tokens (shared across pages and About & Support modal) */
+body,
+body[data-font="current"] {
+    --reading-font: 'Cormorant Garamond', serif;
+}
+
+body[data-font="georgia"] {
+    --reading-font: Georgia, 'Times New Roman', serif;
+}
+
+body[data-font="libre-baskerville"] {
+    --reading-font: 'Libre Baskerville', Georgia, serif;
+}
+
+body[data-font="merriweather"] {
+    --reading-font: 'Merriweather', Georgia, serif;
+}
+
+body[data-font="inter"] {
+    --reading-font: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body[data-font="roboto"] {
+    --reading-font: 'Roboto', system-ui, -apple-system, sans-serif;
+}
+
+body[data-font="cardo"] {
+    --reading-font: 'Cardo', Georgia, serif;
+}
+
+/* ==========================================================================
+   2. RESET, BASE & ATMOSPHERIC BACKGROUND PALETTES
+   ========================================================================== */
 *, *::before, *::after {
     box-sizing: border-box;
 }
 
-/* ==========================================================================
-   ATMOSPHERIC BACKGROUND PALETTES (7 EYE-FRIENDLY OPTIONS)
-   ========================================================================== */
 body, html {
     --bg-center: #231815;
     --bg-mid: #120b0a;
@@ -140,7 +208,7 @@ body.fireflies-off #firefly-canvas {
 }
 
 /* ==========================================================================
-   3D BOOK STAGE & PERSPECTIVE
+   3. 3D BOOK STAGE & WRAPPER
    ========================================================================== */
 .stage {
     min-height: 100vh;
@@ -155,7 +223,6 @@ body.fireflies-off #firefly-canvas {
     padding: 1rem;
 }
 
-/* Responsive Book Dimensions */
 .book-wrapper {
     position: relative;
     width: min(44vw, 430px);
@@ -171,6 +238,13 @@ body.fireflies-off #firefly-canvas {
 .book-wrapper.is-open {
     transform: translate3d(50%, -9%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
     cursor: default;
+    pointer-events: none;
+}
+
+/* Only the two open pages react to pointer events so the hidden cover cannot block clicks */
+.book-wrapper.is-open .left-spread-page,
+.book-wrapper.is-open .right-spread-page {
+    pointer-events: auto;
 }
 
 .book-wrapper.is-closing {
@@ -178,141 +252,6 @@ body.fireflies-off #firefly-canvas {
     transition: transform 1.65s cubic-bezier(0.28, 0.06, 0.22, 1) 0.35s;
 }
 
-@media (max-width: 768px) {
-    .book-wrapper {
-        width: min(46vw, 200px) !important;
-        height: min(38vh, 275px) !important;
-        transform: translate3d(0%, -5%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
-    }
-
-    .book-wrapper.is-closing {
-        transform: translate3d(0%, -5%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
-        transition: transform 1.65s cubic-bezier(0.28, 0.06, 0.22, 1) 0.35s !important;
-    }
-
-    .book-wrapper.is-open {
-        transform: translate3d(50%, -16%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
-    }
-
-    /* Closed cover framing */
-    .front-cover-outer {
-        padding: 7% 6% 9% !important;
-    }
-
-    .front-cover-outer .gold-foil-text {
-        text-indent: 0 !important;
-    }
-
-    .front-cover-outer h1.gold-foil-text {
-        font-size: 0.82rem !important;
-        letter-spacing: 0.04em !important;
-        line-height: 1.22 !important;
-        margin-bottom: 0.35rem !important;
-    }
-
-    .front-cover-outer p.gold-foil-text.uppercase {
-        font-size: 0.44rem !important;
-        letter-spacing: 0.09em !important;
-        line-height: 1.25 !important;
-        margin-bottom: 0.35rem !important;
-    }
-
-    .front-cover-outer p.gold-foil-text.italic {
-        font-size: 0.58rem !important;
-        line-height: 1.22 !important;
-        margin-bottom: 0.35rem !important;
-    }
-
-    .front-cover-outer .mb-3.gold-foil-text {
-        font-size: 0.44rem !important;
-        letter-spacing: 0.1em !important;
-        margin-bottom: 0.35rem !important;
-    }
-
-    .corner-accent {
-        width: 20px !important;
-        height: 20px !important;
-    }
-
-    /* Open page fit in portrait */
-    .left-spread-page,
-    .right-spread-page {
-        padding: 0.5rem 0.5rem 0.45rem !important;
-        overflow: hidden !important;
-    }
-
-    .page-title,
-    .page-title * {
-        font-size: 0.72rem !important;
-        letter-spacing: 0.02em !important;
-        line-height: 1.18 !important;
-        margin-bottom: 0.28rem !important;
-    }
-
-    .page-body,
-    .page-body p,
-    .page-body div {
-        font-size: 0.58rem !important;
-        letter-spacing: 0 !important;
-        line-height: 1.24 !important;
-        margin-bottom: 0.25rem !important;
-    }
-
-    .drop-cap {
-        font-size: 1.25rem !important;
-        line-height: 1 !important;
-        margin-right: 0.18rem !important;
-    }
-
-}
-
-@media (orientation: landscape) and (max-height: 500px) {
-    .book-wrapper {
-        width: min(26vw, 215px) !important;
-        height: min(46vh, 195px) !important;
-        transform: translate3d(0%, -8%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
-    }
-
-    .book-wrapper.is-closing {
-        transform: translate3d(0%, -8%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
-        transition: transform 1.65s cubic-bezier(0.28, 0.06, 0.22, 1) 0.35s !important;
-    }
-
-    .book-wrapper.is-open {
-        transform: translate3d(50%, -28%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
-    }
-
-    .left-spread-page,
-    .right-spread-page {
-        padding: 0.3rem 0.4rem !important;
-        overflow: hidden !important;
-    }
-
-    .page-title,
-    .page-title * {
-        font-size: 0.52rem !important;
-        line-height: 1.12 !important;
-        margin-bottom: 0.15rem !important;
-    }
-
-    .page-body,
-    .page-body p,
-    .page-body div {
-        font-size: 0.44rem !important;
-        letter-spacing: 0 !important;
-        line-height: 1.15 !important;
-        margin-bottom: 0.15rem !important;
-    }
-
-    .drop-cap {
-        font-size: 0.85rem !important;
-        line-height: 1 !important;
-        margin-right: 0.12rem !important;
-    }
-
-}
-
-/* Ground shadow beneath the hardcover */
 .book-shadow {
     position: absolute;
     top: 4%;
@@ -333,7 +272,7 @@ body.fireflies-off #firefly-canvas {
 }
 
 /* ==========================================================================
-   HARDCOVER BOARDS, SPINE & PAGE THICKNESS BLOCKS
+   4. HARDCOVER BOARDS, SPINE & PAGE THICKNESS BLOCKS
    ========================================================================== */
 .leather-surface {
     background-color: var(--leather-base);
@@ -369,12 +308,17 @@ body.fireflies-off #firefly-canvas {
     border-radius: 8px 2px 2px 8px;
     transform-origin: right center;
     transform: translateZ(-14px) rotateY(-28deg);
+    transition: transform 0.6s ease;
     box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
     align-items: center;
     padding: 18% 0;
+}
+
+.book-wrapper:not(.is-open) .book-spine {
+    transform: translateZ(-14px) rotateY(0deg);
 }
 
 .spine-band {
@@ -435,74 +379,7 @@ body.fireflies-off #firefly-canvas {
 }
 
 /* ==========================================================================
-   PAGE SURFACE, CREASE SHADING & COLOR SCHEMES
-   ========================================================================== */
-.parchment-sheet {
-    --page-bg: #fbf6ea;
-    --page-bg-edge: #efe4cc;
-    --page-ink: #241b14;
-    --page-muted: #695847;
-    --page-heading: #422014;
-    --page-rule: rgba(138, 106, 66, 0.25);
-    background-color: var(--page-bg);
-    background-image: radial-gradient(ellipse at center, var(--page-bg) 65%, var(--page-bg-edge) 100%);
-    color: var(--page-ink);
-    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.05);
-}
-
-body[data-theme="warm-parchment"] .parchment-sheet {
-    --page-bg: #fbf6ea;
-    --page-bg-edge: #efe4cc;
-    --page-ink: #241b14;
-    --page-muted: #695847;
-    --page-heading: #422014;
-    --page-rule: rgba(138, 106, 66, 0.25);
-}
-
-body[data-theme="soft-sepia"] .parchment-sheet {
-    --page-bg: #f3e8d2;
-    --page-bg-edge: #e2d1b0;
-    --page-ink: #2c2118;
-    --page-muted: #6e5b47;
-    --page-heading: #4a2c18;
-    --page-rule: rgba(120, 92, 56, 0.28);
-}
-
-body[data-theme="dark-mode"] .parchment-sheet {
-    --page-bg: #1c1815;
-    --page-bg-edge: #120f0d;
-    --page-ink: #ede4d3;
-    --page-muted: #b3a48e;
-    --page-heading: #f5d78e;
-    --page-rule: rgba(212, 175, 55, 0.24);
-    box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.55);
-}
-
-body[data-theme="clean-light"] .parchment-sheet {
-    --page-bg: #ffffff;
-    --page-bg-edge: #f5f6f8;
-    --page-ink: #18181b;
-    --page-muted: #52525b;
-    --page-heading: #1e293b;
-    --page-rule: rgba(100, 116, 139, 0.22);
-}
-
-.gutter-shadow-right {
-    background-color: var(--page-bg);
-    background-image:
-        linear-gradient(90deg, rgba(20, 18, 16, 0.22) 0%, rgba(20, 18, 16, 0.06) 7%, rgba(255, 255, 255, 0) 18%),
-        radial-gradient(ellipse at center, var(--page-bg) 65%, var(--page-bg-edge) 100%);
-}
-
-.gutter-shadow-left {
-    background-color: var(--page-bg);
-    background-image:
-        linear-gradient(270deg, rgba(20, 18, 16, 0.24) 0%, rgba(20, 18, 16, 0.07) 7%, rgba(255, 255, 255, 0) 18%),
-        radial-gradient(ellipse at center, var(--page-bg) 65%, var(--page-bg-edge) 100%);
-}
-
-/* ==========================================================================
-   FRONT HARDCOVER (3D ROTATING HINGE)
+   5. FRONT HARDCOVER ASSEMBLY & GOLD FOIL DETAILING
    ========================================================================== */
 .front-cover-assembly {
     position: absolute;
@@ -547,11 +424,19 @@ body[data-theme="clean-light"] .parchment-sheet {
     transition: opacity 0.15s ease, visibility 0s linear 0s;
 }
 
+.book-wrapper:not(.is-open) .front-cover-outer {
+    left: -1px;
+}
+
 .front-cover-outer > * {
     max-width: 100%;
     text-align: center;
     margin-left: auto;
     margin-right: auto;
+}
+
+.front-cover-outer > .mb-3.gold-foil-text {
+    text-wrap: balance;
 }
 
 /* Keep the outer leather cover hidden until the flipping white pages finish closing */
@@ -607,6 +492,7 @@ body[data-theme="clean-light"] .parchment-sheet {
     color: var(--gold-foil);
     filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85));
 }
+
 .corner-tl { top: 4.5%; left: 7.5%; }
 .corner-tr { top: 4.5%; right: 5%; transform: scaleX(-1); }
 .corner-bl { bottom: 4.5%; left: 7.5%; transform: scaleY(-1); }
@@ -644,8 +530,33 @@ body[data-theme="clean-light"] .parchment-sheet {
 }
 
 /* ==========================================================================
-   LEFT-SIDE ACCUMULATED PAGE STACK AS USER ADVANCES THROUGH VERSES
+   6. OPEN SPREAD PAGES, GUTTER SHADING & LEFT PAGE STACK
    ========================================================================== */
+.parchment-sheet {
+    background-color: var(--page-bg);
+    background-image: radial-gradient(ellipse at center, var(--page-bg) 65%, var(--page-bg-edge) 100%);
+    color: var(--page-ink);
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.05);
+}
+
+body[data-theme="dark-mode"] .parchment-sheet {
+    box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.55);
+}
+
+.gutter-shadow-right {
+    background-color: var(--page-bg);
+    background-image:
+        linear-gradient(90deg, rgba(20, 18, 16, 0.22) 0%, rgba(20, 18, 16, 0.06) 7%, rgba(255, 255, 255, 0) 18%),
+        radial-gradient(ellipse at center, var(--page-bg) 65%, var(--page-bg-edge) 100%);
+}
+
+.gutter-shadow-left {
+    background-color: var(--page-bg);
+    background-image:
+        linear-gradient(270deg, rgba(20, 18, 16, 0.24) 0%, rgba(20, 18, 16, 0.07) 7%, rgba(255, 255, 255, 0) 18%),
+        radial-gradient(ellipse at center, var(--page-bg) 65%, var(--page-bg-edge) 100%);
+}
+
 .left-page-stack {
     position: absolute;
     top: 2.6%;
@@ -674,7 +585,6 @@ body[data-theme="clean-light"] .parchment-sheet {
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
-/* Extra spine/gutter padding prevents left-edge text clipping */
 .left-spread-page {
     position: relative;
     width: 100%;
@@ -687,9 +597,6 @@ body[data-theme="clean-light"] .parchment-sheet {
     padding: clamp(1.1rem, 3vw, 2.2rem) clamp(1.5rem, 3.8vw, 2.6rem) clamp(1.1rem, 3vw, 2.2rem) clamp(1.15rem, 3vw, 2.2rem);
 }
 
-/* ==========================================================================
-   STATIONARY RIGHT PAGE (FINAL REVEALED RIGHT SPREAD)
-   ========================================================================== */
 .right-spread-page {
     position: absolute;
     top: 2.2%;
@@ -707,7 +614,7 @@ body[data-theme="clean-light"] .parchment-sheet {
 }
 
 /* ==========================================================================
-   CRISP 3D PAGE-TURN ANIMATION FOR PREV & NEXT BUTTONS
+   7. PAGE-TURN & OPENING/CLOSING CASCADE ANIMATIONS
    ========================================================================== */
 .page-turner {
     position: absolute;
@@ -743,49 +650,19 @@ body[data-theme="clean-light"] .parchment-sheet {
 }
 
 @keyframes turnPageForward {
-    0% {
-        opacity: 0.85;
-        transform: translate3d(0, 0, 3px) rotateY(0deg);
-    }
-    30% {
-        opacity: 0.95;
-        transform: translate3d(0, 0, 5px) rotateY(-55deg);
-    }
-    50% {
-        opacity: 0.95;
-        transform: translate3d(0, 0, 6px) rotateY(-90deg);
-    }
-    85% {
-        opacity: 0.45;
-        transform: translate3d(0, 0, 3px) rotateY(-158deg);
-    }
-    100% {
-        opacity: 0;
-        transform: translate3d(0, 0, 2px) rotateY(-179deg);
-    }
+    0% { opacity: 0.85; transform: translate3d(0, 0, 3px) rotateY(0deg); }
+    30% { opacity: 0.95; transform: translate3d(0, 0, 5px) rotateY(-55deg); }
+    50% { opacity: 0.95; transform: translate3d(0, 0, 6px) rotateY(-90deg); }
+    85% { opacity: 0.45; transform: translate3d(0, 0, 3px) rotateY(-158deg); }
+    100% { opacity: 0; transform: translate3d(0, 0, 2px) rotateY(-179deg); }
 }
 
 @keyframes turnPageBackward {
-    0% {
-        opacity: 0.85;
-        transform: translate3d(0, 0, 2px) rotateY(-179deg);
-    }
-    30% {
-        opacity: 0.95;
-        transform: translate3d(0, 0, 5px) rotateY(-125deg);
-    }
-    50% {
-        opacity: 0.95;
-        transform: translate3d(0, 0, 6px) rotateY(-90deg);
-    }
-    85% {
-        opacity: 0.45;
-        transform: translate3d(0, 0, 3px) rotateY(-22deg);
-    }
-    100% {
-        opacity: 0;
-        transform: translate3d(0, 0, 3px) rotateY(0deg);
-    }
+    0% { opacity: 0.85; transform: translate3d(0, 0, 2px) rotateY(-179deg); }
+    30% { opacity: 0.95; transform: translate3d(0, 0, 5px) rotateY(-125deg); }
+    50% { opacity: 0.95; transform: translate3d(0, 0, 6px) rotateY(-90deg); }
+    85% { opacity: 0.45; transform: translate3d(0, 0, 3px) rotateY(-22deg); }
+    100% { opacity: 0; transform: translate3d(0, 0, 3px) rotateY(0deg); }
 }
 
 .page-turner.is-turning-next {
@@ -796,16 +673,12 @@ body[data-theme="clean-light"] .parchment-sheet {
     animation: turnPageBackward 1.08s cubic-bezier(0.28, 0.08, 0.24, 1) forwards;
 }
 
-/* Keep right-page text crisp immediately when turning pages */
 .book-wrapper.is-open .right-spread-page .spread-content-reveal.is-instant-reveal {
     opacity: 1 !important;
     transform: translateY(0) !important;
     transition: opacity 0.22s ease-out, transform 0.22s ease-out !important;
 }
 
-/* ==========================================================================
-   SEQUENTIAL FLIPPING WHITE SHEETS (CLEAN BLANK SHEETS)
-   ========================================================================== */
 .flipping-page {
     position: absolute;
     top: 2.2%;
@@ -920,7 +793,7 @@ body[data-theme="clean-light"] .parchment-sheet {
 }
 
 /* ==========================================================================
-   EDITORIAL TYPOGRAPHY & READING FONT OPTIONS
+   8. EDITORIAL TYPOGRAPHY & VERSE SCROLLING
    ========================================================================== */
 .spread-content-reveal {
     min-width: 0;
@@ -930,8 +803,30 @@ body[data-theme="clean-light"] .parchment-sheet {
     transition: opacity 0.45s ease 0.85s, transform 0.45s ease 0.85s;
 }
 
+.right-spread-page > .spread-content-reveal {
+    min-height: 0;
+}
+
+.right-spread-page > .spread-content-reveal > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.book-wrapper.is-open .spread-content-reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.book-wrapper.is-closing .spread-content-reveal {
+    opacity: 0;
+    transform: translateY(0);
+    transition: opacity 0.2s ease 0s, transform 0.2s ease 0s;
+}
+
 .page-header-meta {
-    font-family: var(--reading-font, 'Cormorant Garamond', serif);
+    font-family: var(--reading-font);
     font-size: clamp(0.68rem, 1.05vw, 0.82rem);
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -941,9 +836,17 @@ body[data-theme="clean-light"] .parchment-sheet {
     padding-bottom: 0.45rem;
     margin-bottom: 0.85rem;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 0.5rem;
+    overflow-wrap: break-word;
+    flex-shrink: 0;
+}
+
+.page-header-meta > span {
+    min-width: 0;
+    max-width: 100%;
     overflow-wrap: break-word;
 }
 
@@ -955,55 +858,21 @@ body[data-theme="clean-light"] .parchment-sheet {
     color: var(--page-heading);
     margin-bottom: 0.75rem;
     overflow-wrap: break-word;
+    flex-shrink: 0;
 }
 
 .page-body {
-    --reading-font: 'Cormorant Garamond', serif;
     font-family: var(--reading-font);
     font-size: clamp(0.9rem, 1.48vw, 1.14rem);
     line-height: 1.64;
     color: var(--page-ink);
+    flex: 0 1 auto;
+    min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 0.25rem;
     overflow-wrap: break-word;
     scrollbar-width: none; /* hidden unless the verse is cut off (see .is-cut-off below) */
-}
-
-body[data-font="current"] .page-header-meta,
-body[data-font="current"] .page-body {
-    --reading-font: 'Cormorant Garamond', serif;
-    font-family: 'Cormorant Garamond', serif;
-}
-body[data-font="georgia"] .page-header-meta,
-body[data-font="georgia"] .page-body {
-    --reading-font: Georgia, 'Times New Roman', serif;
-    font-family: Georgia, 'Times New Roman', serif;
-}
-body[data-font="libre-baskerville"] .page-header-meta,
-body[data-font="libre-baskerville"] .page-body {
-    --reading-font: 'Libre Baskerville', Georgia, serif;
-    font-family: 'Libre Baskerville', Georgia, serif;
-}
-body[data-font="merriweather"] .page-header-meta,
-body[data-font="merriweather"] .page-body {
-    --reading-font: 'Merriweather', Georgia, serif;
-    font-family: 'Merriweather', Georgia, serif;
-}
-body[data-font="inter"] .page-header-meta,
-body[data-font="inter"] .page-body {
-    --reading-font: 'Inter', system-ui, -apple-system, sans-serif;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-}
-body[data-font="roboto"] .page-header-meta,
-body[data-font="roboto"] .page-body {
-    --reading-font: 'Roboto', system-ui, -apple-system, sans-serif;
-    font-family: 'Roboto', system-ui, -apple-system, sans-serif;
-}
-body[data-font="cardo"] .page-header-meta,
-body[data-font="cardo"] .page-body {
-    --reading-font: 'Cardo', Georgia, serif;
-    font-family: 'Cardo', Georgia, serif;
 }
 
 .page-body::-webkit-scrollbar {
@@ -1015,13 +884,19 @@ body[data-font="cardo"] .page-body {
     scrollbar-width: thin;
     scrollbar-color: rgba(138, 106, 66, 0.3) transparent;
 }
+
 .page-body.is-cut-off::-webkit-scrollbar {
     display: block;
     width: 4px;
 }
+
 .page-body.is-cut-off::-webkit-scrollbar-thumb {
     background: rgba(138, 106, 66, 0.35);
     border-radius: 4px;
+}
+
+.page-body > p.drop-cap:only-child {
+    display: flow-root;
 }
 
 .drop-cap::first-letter {
@@ -1053,21 +928,11 @@ body[data-font="cardo"] .page-body {
     text-align: center;
     padding-top: 0.5rem;
     border-top: 1px solid var(--page-rule);
-}
-
-.book-wrapper.is-open .spread-content-reveal {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.book-wrapper.is-closing .spread-content-reveal {
-    opacity: 0;
-    transform: translateY(0);
-    transition: opacity 0.2s ease 0s, transform 0.2s ease 0s;
+    flex-shrink: 0;
 }
 
 /* ==========================================================================
-   CENTERED BOTTOM OPEN / CLOSE, SEASON, FONT, THEME, BG & FIREFLY CONTROLS
+   9. BOTTOM CONTROLS BAR, PILL DROPDOWNS & LIGHT-BACKDROP ADAPTATION
    ========================================================================== */
 .controls-bar {
     position: fixed;
@@ -1141,7 +1006,6 @@ body:not(.book-opened) #next-verse-btn {
     cursor: not-allowed;
 }
 
-/* Custom Pill Dropdowns & Toggle Pill */
 .pill-dropdown {
     position: relative;
     display: inline-flex;
@@ -1277,8 +1141,7 @@ body.fireflies-off .firefly-toggle-pill {
     font-weight: 600;
 }
 
-/* Keep Prev, Next, Season, Font & Theme pills hidden and inactive until the book is opened;
-   #bg-pill-btn and #fireflies-toggle-btn remain visible even when closed */
+/* Keep Prev, Next, Season, Font & Theme pills hidden until the book is opened */
 #prev-verse-btn,
 #next-verse-btn,
 #season-pill-btn,
@@ -1303,9 +1166,7 @@ body.book-opened #theme-pill-btn {
     transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s linear 0s, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
-/* ==========================================================================
-   ADAPTIVE CONTROLS FOR LIGHTER BACKDROPS (SAGE MIST & LINEN SAND)
-   ========================================================================== */
+/* Light-Backdrop Adaptations (Sage Mist & Linen Sand) */
 body.light-backdrop .glass-btn,
 body.light-backdrop .glass-select.pill-trigger {
     background: rgba(250, 247, 242, 0.88);
@@ -1360,7 +1221,7 @@ body.light-backdrop .book-shadow {
 }
 
 /* ==========================================================================
-   MINIMAL TOP-RIGHT TRIGGER & ABOUT / KO-FI SUPPORT MODAL
+   10. ABOUT & SUPPORT TRIGGER + BLENDED THEME/BACKGROUND/FONT MODAL
    ========================================================================== */
 .about-trigger-pill {
     position: fixed;
@@ -1393,6 +1254,20 @@ body.light-backdrop .book-shadow {
     transform: translateY(-1px);
 }
 
+body.light-backdrop .about-trigger-pill {
+    background: rgba(250, 247, 242, 0.85);
+    border-color: rgba(120, 88, 28, 0.4);
+    color: #361510;
+    box-shadow: 0 6px 18px rgba(36, 27, 20, 0.12);
+}
+
+body.light-backdrop .about-trigger-pill:hover,
+body.light-backdrop .about-trigger-pill:focus-visible {
+    background: rgba(255, 253, 249, 0.98);
+    border-color: #785814;
+    color: #1d0c09;
+}
+
 .about-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -1419,19 +1294,45 @@ body.light-backdrop .book-shadow {
     transition: opacity 0.25s ease, visibility 0s linear 0s;
 }
 
+/* Blends active page theme (data-theme), outer background (data-bg), and font (data-font) */
 .about-modal-card {
+    --modal-bg: var(--page-bg, #fbf6ea);
+    --modal-bg-edge: var(--page-bg-edge, #efe4cc);
+    --modal-ink: var(--page-ink, #241b14);
+    --modal-heading: var(--page-heading, #422014);
+    --modal-muted: var(--page-muted, #695847);
+    --modal-rule: var(--page-rule, rgba(138, 106, 66, 0.25));
+
     position: relative;
     width: 100%;
     max-width: 440px;
+    max-height: 100%;
+    overflow-y: auto;
     padding: 1.85rem 1.75rem 1.65rem;
     border-radius: 18px;
-    background: rgba(26, 15, 13, 0.96);
-    border: 1px solid rgba(212, 175, 55, 0.48);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), inset 0 0 18px rgba(212, 175, 55, 0.08);
-    color: #f3ead8;
+    background-color: var(--modal-bg);
+    background-image:
+        radial-gradient(
+            circle at 50% 0%,
+            color-mix(in srgb, var(--bg-center) 22%, transparent) 0%,
+            color-mix(in srgb, var(--bg-mid) 14%, transparent) 65%,
+            transparent 100%
+        ),
+        linear-gradient(180deg, var(--modal-bg) 0%, var(--modal-bg-edge) 100%);
+    border: 1px solid var(--modal-rule);
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.45),
+        inset 0 0 18px color-mix(in srgb, var(--bg-center) 18%, transparent);
+    color: var(--modal-ink);
+    font-family: var(--reading-font);
     text-align: center;
     transform: translateY(8px) scale(0.98);
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+        background-color 0.35s ease,
+        background-image 0.35s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .about-modal-backdrop.is-open .about-modal-card {
@@ -1445,9 +1346,9 @@ body.light-backdrop .book-shadow {
     width: 30px;
     height: 30px;
     border-radius: 9999px;
-    border: 1px solid rgba(212, 175, 55, 0.3);
+    border: 1px solid var(--modal-rule);
     background: transparent;
-    color: #f7e29c;
+    color: var(--modal-heading);
     font-size: 1.15rem;
     line-height: 1;
     cursor: pointer;
@@ -1460,33 +1361,33 @@ body.light-backdrop .book-shadow {
 .about-modal-close:hover,
 .about-modal-close:focus-visible {
     outline: none;
-    background: rgba(212, 175, 55, 0.16);
-    border-color: rgba(247, 226, 156, 0.8);
+    background: color-mix(in srgb, var(--modal-heading) 10%, transparent);
+    border-color: var(--modal-heading);
 }
 
 .about-modal-eyebrow {
-    font-family: 'Cinzel', sans-serif;
+    font-family: var(--reading-font);
     font-size: 0.65rem;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: rgba(212, 175, 55, 0.85);
+    color: var(--modal-muted);
     margin: 0 0 0.35rem;
 }
 
 .about-modal-title {
-    font-family: 'Cinzel', serif;
+    font-family: var(--reading-font);
     font-size: 1.35rem;
     font-weight: 600;
     letter-spacing: 0.08em;
-    color: #f7e29c;
+    color: var(--modal-heading);
     margin: 0 0 1rem;
 }
 
 .about-modal-copy {
-    font-family: 'Lora', serif;
+    font-family: var(--reading-font);
     font-size: 0.95rem;
     line-height: 1.65;
-    color: #e8decb;
+    color: var(--modal-ink);
     user-select: text;
 }
 
@@ -1502,7 +1403,7 @@ body.light-backdrop .book-shadow {
     width: 72px;
     height: 1px;
     margin: 1.2rem auto;
-    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.65), transparent);
+    background: linear-gradient(90deg, transparent, var(--modal-rule), transparent);
 }
 
 .about-modal-support {
@@ -1519,156 +1420,162 @@ body.light-backdrop .book-shadow {
     gap: 0.5rem;
     padding: 0.65rem 1.5rem;
     border-radius: 9999px;
-    background: linear-gradient(135deg, #4b1e16 0%, #361510 100%);
-    border: 1px solid rgba(247, 226, 156, 0.7);
-    color: #f7e29c;
-    font-family: 'Cinzel', 'Google Sans', sans-serif;
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--modal-heading) 14%, var(--modal-bg)) 0%,
+        color-mix(in srgb, var(--bg-center) 22%, var(--modal-bg-edge)) 100%
+    );
+    border: 1px solid var(--modal-rule);
+    color: var(--modal-heading);
+    font-family: var(--reading-font);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     text-decoration: none;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(212, 175, 55, 0.15);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .kofi-support-btn:hover,
 .kofi-support-btn:focus-visible {
     outline: none;
-    border-color: #fff3c4;
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), 0 8px 22px rgba(0, 0, 0, 0.55);
+    border-color: var(--modal-heading);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     transform: translateY(-1px);
 }
 
 .about-modal-note {
     margin: 0;
-    font-family: 'Lora', serif;
+    font-family: var(--reading-font);
     font-size: 0.76rem;
-    color: rgba(232, 222, 203, 0.65);
-}
-
-/* Light-backdrop adaptation for the top-right pill & modal */
-body.light-backdrop .about-trigger-pill {
-    background: rgba(250, 247, 242, 0.85);
-    border-color: rgba(120, 88, 28, 0.4);
-    color: #361510;
-    box-shadow: 0 6px 18px rgba(36, 27, 20, 0.12);
-}
-
-body.light-backdrop .about-trigger-pill:hover,
-body.light-backdrop .about-trigger-pill:focus-visible {
-    background: rgba(255, 253, 249, 0.98);
-    border-color: #785814;
-    color: #1d0c09;
-}
-
-body.light-backdrop .about-modal-card {
-    background: rgba(252, 249, 243, 0.98);
-    border-color: rgba(120, 88, 28, 0.45);
-    color: #241b14;
-    box-shadow: 0 24px 60px rgba(36, 27, 20, 0.25);
-}
-
-body.light-backdrop .about-modal-eyebrow {
-    color: #785814;
-}
-
-body.light-backdrop .about-modal-title {
-    color: #422014;
-}
-
-body.light-backdrop .about-modal-copy {
-    color: #2c2118;
-}
-
-body.light-backdrop .about-modal-close {
-    border-color: rgba(120, 88, 28, 0.35);
-    color: #361510;
-}
-
-body.light-backdrop .about-modal-note {
-    color: #695847;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .book-wrapper,
-    .book-shadow,
-    .front-cover-assembly,
-    .front-cover-outer,
-    .flipping-page,
-    .page-turner,
-    .stacked-page-layer,
-    .spread-content-reveal,
-    .ambient-glow,
-    .pill-menu,
-    .about-trigger-pill,
-    .about-modal-backdrop,
-    .about-modal-card,
-    #firefly-canvas,
-    #prev-verse-btn,
-    #next-verse-btn,
-    #season-pill-btn,
-    #font-pill-btn,
-    #theme-pill-btn,
-    #bg-pill-btn,
-    #fireflies-toggle-btn {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-delay: 0ms !important;
-        transition-delay: 0ms !important;
-    }
+    color: var(--modal-muted);
 }
 
 /* ==========================================================================
-   LAYOUT FIXES (keep this section at the END of the file)
+   11. RESPONSIVE BREAKPOINTS & REDUCED MOTION
    ========================================================================== */
 
-/* Verse reference + season label: wrap instead of running off the page */
-.page-header-meta {
-    flex-wrap: wrap;
+/* Narrow screens: natural line wrapping inside the About modal */
+@media (max-width: 480px) {
+    .about-modal-copy br {
+        display: none;
+    }
+
+    .about-modal-copy p {
+        text-wrap: balance;
+    }
 }
 
-.page-header-meta > span {
-    min-width: 0;
-    max-width: 100%;
-    overflow-wrap: break-word;
+/* Tablets & Phones (Portrait & Landscape shared rules) */
+@media (max-width: 768px) {
+    .book-wrapper {
+        width: min(46vw, 200px) !important;
+        height: min(38vh, 275px) !important;
+        transform: translate3d(0%, -5%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
+    }
+
+    .book-wrapper.is-closing {
+        transform: translate3d(0%, -5%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
+        transition: transform 1.65s cubic-bezier(0.28, 0.06, 0.22, 1) 0.35s !important;
+    }
+
+    .book-wrapper.is-open {
+        transform: translate3d(50%, -16%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
+    }
+
+    /* Closed cover framing */
+    .front-cover-outer {
+        padding: 7% 6% 9% !important;
+    }
+
+    .front-cover-outer > .px-4 {
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
+    }
+
+    .front-cover-outer .gold-foil-text {
+        text-indent: 0 !important;
+    }
+
+    .front-cover-outer h1.gold-foil-text {
+        font-size: 0.82rem !important;
+        letter-spacing: 0.04em !important;
+        line-height: 1.22 !important;
+        margin-bottom: 0.35rem !important;
+    }
+
+    .front-cover-outer p.gold-foil-text.uppercase {
+        font-size: 0.44rem !important;
+        letter-spacing: 0.09em !important;
+        line-height: 1.25 !important;
+        margin-bottom: 0.35rem !important;
+    }
+
+    .front-cover-outer p.gold-foil-text.italic {
+        font-size: 0.58rem !important;
+        letter-spacing: 0 !important;
+        line-height: 1.22 !important;
+        margin-bottom: 0.35rem !important;
+        text-wrap: balance;
+    }
+
+    .front-cover-outer > .mb-3.gold-foil-text {
+        max-width: 76%;
+        font-size: 0.44rem !important;
+        line-height: 1.5;
+        letter-spacing: 0.06em !important;
+        margin-bottom: 0.35rem !important;
+    }
+
+    .corner-accent {
+        width: 20px !important;
+        height: 20px !important;
+    }
+
+    /* Open page fit in portrait */
+    .left-spread-page,
+    .right-spread-page {
+        padding: 0.5rem 0.5rem 0.45rem !important;
+        overflow: hidden !important;
+    }
+
+    .page-title,
+    .page-title * {
+        font-size: 0.72rem !important;
+        letter-spacing: 0.02em !important;
+        line-height: 1.18 !important;
+        margin-bottom: 0.28rem !important;
+    }
+
+    .page-body,
+    .page-body p,
+    .page-body div {
+        font-size: 0.58rem !important;
+        letter-spacing: 0 !important;
+        line-height: 1.24 !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .drop-cap {
+        font-size: 1.25rem !important;
+        line-height: 1 !important;
+        margin-right: 0.18rem !important;
+    }
 }
 
-/* Long verses: header and footer stay on the page, the verse scrolls */
-.right-spread-page > .spread-content-reveal {
-    min-height: 0;
+/* Very narrow phones */
+@media (max-width: 340px) and (orientation: portrait) {
+    .front-cover-outer > .mt-4 {
+        display: none;
+    }
+
+    .front-cover-outer p.gold-foil-text.italic {
+        font-size: 0.52rem !important;
+    }
 }
 
-.right-spread-page > .spread-content-reveal > div {
-    display: flex;
-    flex-direction: column;
-    flex: 1 1 auto;
-    min-height: 0;
-}
-
-.page-header-meta,
-.page-title,
-.page-footer {
-    flex-shrink: 0;
-}
-
-.page-body {
-    flex: 0 1 auto;
-    min-height: 0;
-}
-
-/* Very short verses: make room for the large first letter */
-.page-body > p.drop-cap:only-child {
-    display: flow-root;
-}
-
-/* About popup: scroll inside the card on short screens */
-.about-modal-card {
-    max-height: 100%;
-    overflow-y: auto;
-}
-
-/* ---------- Phones & small tablets ---------- */
+/* Controls & Page Meta on Phones and Small Tablets */
 @media (max-width: 768px), (orientation: landscape) and (max-height: 500px) {
     .page-header-meta {
         font-size: 0.5rem;
@@ -1679,7 +1586,6 @@ body.light-backdrop .about-modal-note {
         margin-bottom: 0.35rem;
     }
 
-    /* Bar spans the screen with an 8px margin on each side */
     .controls-bar {
         left: 0.5rem;
         right: 0.5rem;
@@ -1708,7 +1614,6 @@ body.light-backdrop .about-modal-note {
         grid-column: span 3;
     }
 
-    /* Prev | Close | Next (Open stays centred when the book is closed) */
     .controls-bar .nav-buttons-row {
         flex-wrap: nowrap;
         gap: 0.4rem;
@@ -1722,7 +1627,7 @@ body.light-backdrop .about-modal-note {
     .controls-bar .glass-btn,
     .controls-bar .glass-select.pill-trigger {
         width: 100%;
-        min-width: 0;               /* the main fix: removes 136px / 145px minimums */
+        min-width: 0;
         min-height: 2.5rem;
         padding: 0.35rem 0.6rem;
         font-size: 0.6rem;
@@ -1733,11 +1638,10 @@ body.light-backdrop .about-modal-note {
 
     .controls-bar .pill-text {
         flex: 1 1 auto;
-        min-width: 0;               /* lets long choices end in "..." */
+        min-width: 0;
         text-align: left;
     }
 
-    /* Dropdown menus open above the whole bar, so they stay on screen */
     .controls-bar .pill-dropdown {
         position: static;
         display: flex;
@@ -1757,8 +1661,129 @@ body.light-backdrop .about-modal-note {
     }
 }
 
-/* ---------- Phones held sideways: one row of top pills ---------- */
+/* Phones Held Sideways (Landscape) */
 @media (orientation: landscape) and (max-height: 500px) {
+    .stage {
+        min-height: 0;
+        height: 100%;
+        padding: 0.5rem 1rem 5rem;
+    }
+
+    .book-wrapper {
+        width: min(26vw, 215px) !important;
+        height: min(195px, 100%) !important;
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
+    }
+
+    .book-wrapper.is-closing {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
+        transition: transform 1.65s cubic-bezier(0.28, 0.06, 0.22, 1) 0.35s !important;
+    }
+
+    .book-wrapper.is-open {
+        transform: translate3d(50%, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
+    }
+
+    .about-trigger-pill {
+        top: 0.4rem;
+        right: 0.4rem;
+        padding: 0.35rem 0.65rem;
+        font-size: 0.55rem;
+        letter-spacing: 0.08em;
+    }
+
+    /* Closed cover in landscape */
+    .front-cover-outer {
+        --cover-text: 1;
+        padding: 15px 9% 19px !important;
+    }
+
+    .front-cover-outer > .mt-4 {
+        margin-top: 2px;
+    }
+
+    .front-cover-outer > .mt-4 svg {
+        width: 26px;
+        height: 13px;
+    }
+
+    .front-cover-outer > .px-4 {
+        padding: 0;
+    }
+
+    .front-cover-outer .corner-accent {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    .front-cover-outer .my-4 {
+        width: 3rem;
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+
+    .front-cover-outer p.gold-foil-text.uppercase {
+        font-size: calc(0.36rem * var(--cover-text)) !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.08em !important;
+        margin-bottom: 3px !important;
+    }
+
+    .front-cover-outer h1.gold-foil-text {
+        font-size: calc(0.58rem * var(--cover-text)) !important;
+        line-height: 1.3 !important;
+        letter-spacing: 0.08em !important;
+        max-width: 9.5em;
+        margin: 0 auto !important;
+        text-wrap: balance;
+    }
+
+    .front-cover-outer p.gold-foil-text.italic {
+        font-size: calc(0.46rem * var(--cover-text)) !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0 !important;
+        margin-bottom: 0 !important;
+        text-wrap: balance;
+    }
+
+    .front-cover-outer > .mb-3.gold-foil-text {
+        max-width: 74%;
+        font-size: calc(0.35rem * var(--cover-text)) !important;
+        line-height: 1.4 !important;
+        letter-spacing: 0.05em !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* Open pages in landscape */
+    .left-spread-page,
+    .right-spread-page {
+        padding: 0.3rem 0.4rem !important;
+        overflow: hidden !important;
+    }
+
+    .page-title,
+    .page-title * {
+        font-size: 0.52rem !important;
+        line-height: 1.12 !important;
+        margin-bottom: 0.15rem !important;
+    }
+
+    .page-body,
+    .page-body p,
+    .page-body div {
+        font-size: 0.44rem !important;
+        letter-spacing: 0 !important;
+        line-height: 1.15 !important;
+        margin-bottom: 0.15rem !important;
+    }
+
+    .drop-cap {
+        font-size: 0.85rem !important;
+        line-height: 1 !important;
+        margin-right: 0.12rem !important;
+    }
+
+    /* Single row of top pills in landscape */
     .controls-bar {
         bottom: 0.25rem;
         max-width: 44rem;
@@ -1786,147 +1811,32 @@ body.light-backdrop .about-modal-note {
     }
 }
 
-/* About popup: natural line wrapping on narrow screens */
-@media (max-width: 480px) {
-    .about-modal-copy br { display: none; }
-    .about-modal-copy p { text-wrap: balance; }
-}
-
-/* ===== Paste all of this at the very END of style.css ===== */
-
-/* About popup: on narrow phones, ignore the manual line breaks and let text wrap evenly */
-@media (max-width: 480px) {
-    .about-modal-copy br { display: none; }
-    .about-modal-copy p { text-wrap: balance; }
-}
-
-/* ---------- Closed cover: keep all text inside the gold frame ---------- */
-.front-cover-outer > .mb-3.gold-foil-text {
-    text-wrap: balance;
-}
-
-@media (max-width: 768px) {
-    .front-cover-outer > .px-4 {
-        padding-left: 0.6rem;
-        padding-right: 0.6rem;
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .book-wrapper,
+    .book-shadow,
+    .front-cover-assembly,
+    .front-cover-outer,
+    .flipping-page,
+    .page-turner,
+    .stacked-page-layer,
+    .spread-content-reveal,
+    .ambient-glow,
+    .pill-menu,
+    .about-trigger-pill,
+    .about-modal-backdrop,
+    .about-modal-card,
+    #firefly-canvas,
+    #prev-verse-btn,
+    #next-verse-btn,
+    #season-pill-btn,
+    #font-pill-btn,
+    #theme-pill-btn,
+    #bg-pill-btn,
+    #fireflies-toggle-btn {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-delay: 0ms !important;
     }
-
-    .front-cover-outer p.gold-foil-text.italic {
-        letter-spacing: 0 !important;
-        text-wrap: balance;
-    }
-
-    .front-cover-outer > .mb-3.gold-foil-text {
-        max-width: 76%;
-        line-height: 1.5;
-        letter-spacing: 0.06em !important;
-    }
-}
-
-/* Very narrow phones */
-@media (max-width: 340px) and (orientation: portrait) {
-    .front-cover-outer > .mt-4 { display: none; }
-    .front-cover-outer p.gold-foil-text.italic { font-size: 0.52rem !important; }
-}
-
-/* Phones held sideways: keep the book above the pills, with smaller cover text */
-@media (orientation: landscape) and (max-height: 500px) {
-    /* ----- Keep the book clear of the pills ----- */
-    .stage {
-        min-height: 0;             /* 100vh can be taller than what you see while the address bar shows */
-        height: 100%;
-        padding: 0.5rem 1rem 5rem; /* the 5rem is room for the two rows of pills */
-    }
-
-    .book-wrapper {
-        height: min(195px, 100%) !important;
-        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
-    }
-
-    .book-wrapper.is-closing {
-        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
-    }
-
-    .book-wrapper.is-open {
-        transform: translate3d(50%, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
-    }
-
-    /* Smaller About button, so it doesn't sit on the open page on narrower phones */
-    .about-trigger-pill {
-        top: 0.4rem;
-        right: 0.4rem;
-        padding: 0.35rem 0.65rem;
-        font-size: 0.55rem;
-        letter-spacing: 0.08em;
-    }
-
-    /* ----- Closed cover: smaller text with space around it ----- */
-    .front-cover-outer {
-        --cover-text: 1; /* resizes all the cover text: try 0.9 (smaller) or 1.1 (bigger) */
-        padding: 15px 9% 19px !important;
-    }
-
-    .front-cover-outer > .mt-4 { margin-top: 2px; }
-    .front-cover-outer > .mt-4 svg { width: 26px; height: 13px; }
-    .front-cover-outer > .px-4 { padding: 0; }
-    .front-cover-outer .corner-accent { width: 16px !important; height: 16px !important; }
-    .front-cover-outer .my-4 { width: 3rem; margin-top: 5px; margin-bottom: 5px; }
-
-    .front-cover-outer p.gold-foil-text.uppercase {
-        font-size: calc(0.36rem * var(--cover-text)) !important;
-        line-height: 1.25 !important;
-        letter-spacing: 0.08em !important;
-        margin-bottom: 3px !important;
-    }
-
-    .front-cover-outer h1.gold-foil-text {
-        font-size: calc(0.58rem * var(--cover-text)) !important;
-        line-height: 1.3 !important;
-        letter-spacing: 0.08em !important;
-        max-width: 9.5em;          /* keeps the title on two lines */
-        margin: 0 auto !important;
-        text-wrap: balance;
-    }
-
-    .front-cover-outer p.gold-foil-text.italic {
-        font-size: calc(0.46rem * var(--cover-text)) !important;
-        line-height: 1.25 !important;
-        letter-spacing: 0 !important;
-        margin-bottom: 0 !important;
-        text-wrap: balance;
-    }
-
-    .front-cover-outer > .mb-3.gold-foil-text {
-        max-width: 74%;
-        font-size: calc(0.35rem * var(--cover-text)) !important;
-        line-height: 1.4 !important;
-        letter-spacing: 0.05em !important;
-        margin-bottom: 0 !important;
-    }
-}
-
-/* ---------- Open book: only the two pages react to the mouse ----------
-   This stops the hidden front cover from blocking spots on the pages,
-   where the cursor stayed an arrow and a click could fail to turn. */
-.book-wrapper.is-open {
-    pointer-events: none;
-}
-
-.book-wrapper.is-open .left-spread-page,
-.book-wrapper.is-open .right-spread-page {
-    pointer-events: auto;
-}
-
-/* Closed book: straight spine and a clean edge beside it.
-   The open book keeps the angled spine, because straightening it there removes the white stripe. */
-.book-spine {
-    transition: transform 0.6s ease;
-}
-
-.book-wrapper:not(.is-open) .book-spine {
-    transform: translateZ(-14px) rotateY(0deg);
-}
-
-.book-wrapper:not(.is-open) .front-cover-outer {
-    left: -1px;
 }
