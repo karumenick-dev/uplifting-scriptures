@@ -1811,6 +1811,16 @@ body.light-backdrop .about-trigger-pill:focus-visible {
     }
 }
 
+/* Phones & small tablets: the left pages rest on the cover (like on a laptop)
+   The stack of page edges is 10px wide, but on a small book the cover margin is only about 4px,
+   so the edges stuck out beyond the cover and the pages looked tucked under it. Here the stack
+   is dropped on the left, so the cover frames the left pages with nothing sticking out. */
+@media (max-width: 880px), (orientation: landscape) and (max-height: 500px) {
+    .page-block-left {
+        box-shadow: -4px 2px 8px rgba(0, 0, 0, 0.4);
+    }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
     .book-wrapper,
