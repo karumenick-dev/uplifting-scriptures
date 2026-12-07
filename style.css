@@ -14,9 +14,8 @@
     --ink-primary: #1e1916;
     --ink-muted: #574d46;
 
-    /* Depth of the stacked page-edge layers; the right page is pulled in by this
-       amount so the layers fill the brown margin instead of eating into it */
-    --page-edge-depth: 5px;
+    /* Page inset matched cleanly inside the brown cover border */
+    --page-edge-depth: 0px;
 }
 
 /* Page Color Schemes (defined on body so both pages and modals can read them) */
@@ -276,7 +275,7 @@ body.fireflies-off #firefly-canvas {
 }
 
 /* ==========================================================================
-   4. HARDCOVER BOARDS, SPINE & PAGE THICKNESS BLOCKS
+   4. HARDCOVER BOARDS, SPINE & CLEAN BORDER-ALIGNED PAGE EDGES
    ========================================================================== */
 .leather-surface {
     background-color: var(--leather-base);
@@ -335,50 +334,16 @@ body.fireflies-off #firefly-canvas {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
 }
 
-.page-block-right {
-    position: absolute;
-    top: 2.2%;
-    bottom: 2.2%;
-    left: 0;
-    right: calc(2.6% + var(--page-edge-depth));
-    background-color: #ffffff;
-    border-radius: 2px 10px 10px 2px;
-    transform: translateZ(-2px);
-    /* Tight stack that stays inside the brown margin (no blurred outer shadow) */
-    box-shadow:
-        1px 0.5px 0 #f2f2f2,
-        2px 1px 0 #e6e6e6,
-        3px 1.5px 0 #dadada,
-        4px 2px 0 #cecece,
-        5px 2.5px 0 #c2c2c2;
-}
-
-.page-block-left {
-    position: absolute;
-    top: 2.2%;
-    bottom: 2.2%;
-    left: -97.4%;
-    right: 100%;
-    background-color: #ffffff;
-    border-radius: 10px 2px 2px 10px;
-    transform: translateZ(-2px);
-    opacity: 0;
-    transition: opacity 0.45s ease 0.4s;
-    box-shadow:
-        -1px 0.5px 0 #f2f2f2,
-        -2px 1px 0 #e6e6e6,
-        -3px 1.5px 0 #dadada,
-        -4px 2px 0 #cecece,
-        -5px 2.5px 0 #c2c2c2;
-}
-
-.book-wrapper.is-open .page-block-left {
-    opacity: 1;
-}
-
-.book-wrapper.is-closing .page-block-left {
-    opacity: 0;
-    transition: opacity 0.25s ease 0.05s;
+/* Remove stepped page stacking on the left and right edges so pages line up cleanly inside the border */
+.page-block-right,
+.page-block-left,
+#left-page-stack,
+.left-page-stack,
+.stacked-page-layer {
+    display: none !important;
+    opacity: 0 !important;
+    transform: none !important;
+    box-shadow: none !important;
 }
 
 /* ==========================================================================
@@ -584,6 +549,7 @@ body.fireflies-off #firefly-canvas {
     text-indent: 0.12em;
 }
 
+/* Uniform margin inside the cover border on both left and right pages */
 .front-cover-inner-board {
     position: absolute;
     inset: 0;
@@ -602,7 +568,7 @@ body.fireflies-off #firefly-canvas {
 }
 
 /* ==========================================================================
-   6. OPEN SPREAD PAGES, GUTTER SHADING & LEFT PAGE STACK
+   6. OPEN SPREAD PAGES & GUTTER SHADING
    ========================================================================== */
 .parchment-sheet {
     background-color: var(--page-bg);
@@ -629,34 +595,6 @@ body[data-theme="dark-mode"] .parchment-sheet {
         radial-gradient(ellipse at center, var(--page-bg) 65%, var(--page-bg-edge) 100%);
 }
 
-.left-page-stack {
-    position: absolute;
-    top: 2.6%;
-    bottom: 2.6%;
-    left: 2.6%;
-    width: 34px;
-    pointer-events: none;
-    z-index: 12;
-    overflow: visible;
-}
-
-.stacked-page-layer {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 4px;
-    border-radius: 6px 0 0 6px;
-    background: linear-gradient(90deg,
-        rgba(0, 0, 0, 0.28) 0%,
-        var(--page-bg) 35%,
-        var(--page-bg-edge) 100%);
-    border-left: 1px solid rgba(255, 255, 255, 0.55);
-    box-shadow: -1px 0 3px rgba(0, 0, 0, 0.22);
-    transform: translate3d(0, 0, 0);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-}
-
 .left-spread-page {
     position: relative;
     width: 100%;
@@ -674,7 +612,7 @@ body[data-theme="dark-mode"] .parchment-sheet {
     top: 2.2%;
     bottom: 2.2%;
     left: 0;
-    right: calc(2.6% + var(--page-edge-depth));
+    right: 2.6%;
     border-radius: 2px 10px 10px 2px;
     transform: translateZ(0px);
     z-index: 8;
@@ -693,7 +631,7 @@ body[data-theme="dark-mode"] .parchment-sheet {
     top: 2.2%;
     bottom: 2.2%;
     left: 0;
-    right: calc(2.6% + var(--page-edge-depth));
+    right: 2.6%;
     transform-origin: left center;
     transform-style: preserve-3d;
     border-radius: 2px 10px 10px 2px;
@@ -756,7 +694,7 @@ body[data-theme="dark-mode"] .parchment-sheet {
     top: 2.2%;
     bottom: 2.2%;
     left: 0;
-    right: calc(2.6% + var(--page-edge-depth));
+    right: 2.6%;
     transform-origin: left center;
     transform-style: preserve-3d;
     border-radius: 2px 10px 10px 2px;
@@ -954,14 +892,13 @@ body[data-theme="dark-mode"] .parchment-sheet {
     overflow-x: hidden;
     padding-right: 0.25rem;
     overflow-wrap: break-word;
-    scrollbar-width: none; /* hidden unless the verse is cut off (see .is-cut-off below) */
+    scrollbar-width: none;
 }
 
 .page-body p {
     margin: 0;
 }
 
-/* Equivalent to Tailwind's space-y-3 used on .page-body in index.js */
 .page-body > p + p {
     margin-top: 0.75rem;
 }
@@ -970,7 +907,6 @@ body[data-theme="dark-mode"] .parchment-sheet {
     display: none;
 }
 
-/* index.js adds .is-cut-off only when part of a verse doesn't fit on the page */
 .page-body.is-cut-off {
     scrollbar-width: thin;
     scrollbar-color: rgba(138, 106, 66, 0.3) transparent;
@@ -1040,7 +976,6 @@ body[data-theme="dark-mode"] .parchment-sheet {
     max-width: 96vw;
 }
 
-/* Collapse closed-book controls out of the flex row so Background & Fireflies center cleanly */
 body:not(.book-opened) #season-dropdown,
 body:not(.book-opened) #font-dropdown,
 body:not(.book-opened) #theme-dropdown,
@@ -1232,7 +1167,6 @@ body.fireflies-off .firefly-toggle-pill {
     font-weight: 600;
 }
 
-/* Keep Prev, Next, Season, Font & Theme pills hidden until the book is opened */
 #prev-verse-btn,
 #next-verse-btn,
 #season-pill-btn,
@@ -1385,7 +1319,6 @@ body.light-backdrop .about-trigger-pill:focus-visible {
     transition: opacity 0.25s ease, visibility 0s linear 0s;
 }
 
-/* Blends active page theme (data-theme), outer background (data-bg), and font (data-font) */
 .about-modal-card {
     --modal-bg: var(--page-bg, #fbf6ea);
     --modal-bg-edge: var(--page-bg-edge, #efe4cc);
@@ -1689,7 +1622,6 @@ body.light-backdrop .about-trigger-pill:focus-visible {
         gap: 0.4rem;
     }
 
-    /* Top pills: Season | Font | Theme, then Background | Fireflies */
     .controls-bar .season-filter-row {
         display: grid;
         grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1902,27 +1834,6 @@ body.light-backdrop .about-trigger-pill:focus-visible {
     }
 }
 
-/* Phones & small tablets: the pages rest inside the cover.
-   The book is small here, so the page-edge stack is thinner and the
-   blurred shadows are removed so nothing bleeds over the brown margin. */
-@media (max-width: 880px), (orientation: landscape) and (max-height: 500px) {
-    :root {
-        --page-edge-depth: 2px;
-    }
-
-    .page-block-left {
-        box-shadow:
-            -1px 0.5px 0 #e6e6e6,
-            -2px 1px 0 #cecece;
-    }
-
-    .page-block-right {
-        box-shadow:
-            1px 0.5px 0 #e6e6e6,
-            2px 1px 0 #cecece;
-    }
-}
-
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
     .book-wrapper,
@@ -1957,5 +1868,42 @@ body.light-backdrop .about-trigger-pill:focus-visible {
 @media (min-width: 769px) and (min-height: 501px) {
     .book-wrapper:not(.is-open):not(.is-closing) {
         transform: translate3d(0%, -6%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
+    }
+}
+
+/* ==========================================================================
+   12. MOBILE SYMMETRIC COVER MARGINS & TEXT BREATHING ROOM
+   ========================================================================== */
+@media (max-width: 768px), (orientation: landscape) and (max-height: 500px) {
+    /* Make the brown cover margin identical on left and right */
+    .front-cover-inner-board {
+        padding: 2.4% 0 2.4% 2.2% !important;
+    }
+
+    .right-spread-page,
+    .page-turner,
+    .flipping-page {
+        top: 2.4% !important;
+        bottom: 2.4% !important;
+        right: 2.8% !important;
+    }
+
+    /* Give text on the right page comfortable breathing room from the right border */
+    .left-spread-page {
+        padding: 0.55rem 0.65rem 0.5rem 0.6rem !important;
+    }
+
+    .right-spread-page {
+        padding: 0.55rem 0.72rem 0.5rem 0.62rem !important;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .left-spread-page {
+        padding: 0.35rem 0.45rem 0.35rem 0.42rem !important;
+    }
+
+    .right-spread-page {
+        padding: 0.35rem 0.52rem 0.35rem 0.42rem !important;
     }
 }
