@@ -26,16 +26,13 @@
     <meta name="twitter:image" content="https://upliftingscriptures.com/og-preview.png">
     <meta name="twitter:image:alt" content="Uplifting Scriptures logo">
     
-    <!-- Tailwind CSS for responsive layout & utility classes -->
-    <link rel="stylesheet" href="tailwind.css">
-    
     <!-- Google Fonts: Cinzel, Cormorant Garamond, Lora, Cardo, Libre Baskerville, Merriweather, Inter & Roboto -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Google+Sans:wght@400;500;600&family=Inter:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Roboto:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
-    <!-- External Stylesheet -->
-    <link rel="stylesheet" href="style.css">
+    <!-- Conventional Stylesheet (increment ?v= when updating CSS) -->
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body data-theme="warm-parchment" data-font="current" data-bg="espresso-brown">
 
@@ -79,7 +76,7 @@
                  RIGHT PAGE (STATIONARY FINAL RIGHT-HAND PAGE)
                  ====================================================================== -->
             <article class="right-spread-page parchment-sheet gutter-shadow-right">
-                <div class="spread-content-reveal flex flex-col h-full justify-between"></div>
+                <div class="spread-content-reveal"></div>
             </article>
             <!-- END RIGHT PAGE -->
 
@@ -143,7 +140,7 @@
                     </svg>
 
                     <!-- Top Emblem Ornament -->
-                    <div class="mt-4 text-center" style="color: var(--gold-foil);">
+                    <div class="cover-top-emblem">
                         <svg width="42" height="24" viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M5 15 Q18 3 30 15 Q42 27 55 15" />
                             <path d="M5 15 Q18 27 30 15 Q42 3 55 15" />
@@ -152,21 +149,21 @@
                     </div>
 
                     <!-- Hardcover Title & Subtitle -->
-                    <div class="px-4 my-auto text-center">
-                        <p class="gold-foil-text text-[0.65rem] sm:text-xs tracking-[0.28em] uppercase mb-3 opacity-90">
+                    <div class="cover-center-block">
+                        <p class="gold-foil-text cover-eyebrow">
                             Find Encouragement In
                         </p>
-                        <h1 class="gold-foil-text text-xl sm:text-3xl font-bold tracking-[0.12em] leading-snug uppercase">
+                        <h1 class="gold-foil-text cover-main-title">
                             Uplifting Scriptures
                         </h1>
-                        <div class="w-20 h-[1px] mx-auto my-4 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent"></div>
-                        <p class="gold-foil-text text-xs sm:text-sm italic tracking-wider opacity-85" style="font-family: 'Cormorant Garamond', serif;">
+                        <div class="cover-gold-rule"></div>
+                        <p class="gold-foil-text cover-verse-quote">
                             Your word is a lamp to my feet <br> and a light to my path.
                         </p>
                     </div>
 
                     <!-- Bottom Emblem -->
-                    <div class="mb-3 gold-foil-text text-[0.62rem] tracking-[0.25em] uppercase opacity-80">
+                    <div class="cover-bottom-emblem gold-foil-text">
                         100 Passages for Different Seasons
                     </div>
                 </div>
@@ -177,7 +174,7 @@
                 <div class="front-cover-inner-board leather-surface">
                     <div id="left-page-stack" class="left-page-stack" aria-hidden="true"></div>
                     <article class="left-spread-page parchment-sheet gutter-shadow-left">
-                        <div class="spread-content-reveal h-full w-full"></div>
+                        <div class="spread-content-reveal"></div>
                     </article>
                 </div>
                 <!-- END LEFT PAGE -->
@@ -317,6 +314,6 @@
     </div>
 
     <!-- External ES Module Script -->
-    <script type="module" src="index.js"></script>
+    <script type="module" src="index.js?v=2"></script>
 </body>
 </html>
