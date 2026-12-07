@@ -435,8 +435,77 @@ body.fireflies-off #firefly-canvas {
     margin-right: auto;
 }
 
-.front-cover-outer > .mb-3.gold-foil-text {
+/* Cover Layout & Typography (Conventional CSS replacing Tailwind utilities) */
+.cover-top-emblem {
+    margin-top: 1rem;
+    text-align: center;
+    color: var(--gold-foil);
+}
+
+.cover-center-block {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    margin-top: auto;
+    margin-bottom: auto;
+    text-align: center;
+}
+
+.cover-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    opacity: 0.9;
+}
+
+.cover-main-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.375;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.cover-gold-rule {
+    width: 5rem;
+    height: 1px;
+    margin: 1rem auto;
+    background-image: linear-gradient(to right, transparent, #d4af37, transparent);
+}
+
+.cover-verse-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    font-style: italic;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    margin: 0;
+    opacity: 0.85;
+}
+
+.cover-bottom-emblem {
+    margin-bottom: 0.75rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.8;
     text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+    .cover-eyebrow {
+        font-size: 0.75rem;
+    }
+
+    .cover-main-title {
+        font-size: 1.875rem;
+    }
+
+    .cover-verse-quote {
+        font-size: 0.875rem;
+    }
 }
 
 /* Keep the outer leather cover hidden until the flipping white pages finish closing */
@@ -803,7 +872,16 @@ body[data-theme="dark-mode"] .parchment-sheet {
     transition: opacity 0.45s ease 0.85s, transform 0.45s ease 0.85s;
 }
 
+.left-spread-page > .spread-content-reveal {
+    width: 100%;
+    height: 100%;
+}
+
 .right-spread-page > .spread-content-reveal {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
     min-height: 0;
 }
 
@@ -856,6 +934,7 @@ body[data-theme="dark-mode"] .parchment-sheet {
     font-size: clamp(1rem, 2vw, 1.5rem);
     line-height: 1.25;
     color: var(--page-heading);
+    margin-top: 0;
     margin-bottom: 0.75rem;
     overflow-wrap: break-word;
     flex-shrink: 0;
@@ -873,6 +952,15 @@ body[data-theme="dark-mode"] .parchment-sheet {
     padding-right: 0.25rem;
     overflow-wrap: break-word;
     scrollbar-width: none; /* hidden unless the verse is cut off (see .is-cut-off below) */
+}
+
+.page-body p {
+    margin: 0;
+}
+
+/* Equivalent to Tailwind's space-y-3 used on .page-body in index.js */
+.page-body > p + p {
+    margin-top: 0.75rem;
 }
 
 .page-body::-webkit-scrollbar {
@@ -1489,7 +1577,7 @@ body.light-backdrop .about-trigger-pill:focus-visible {
         padding: 7% 6% 9% !important;
     }
 
-    .front-cover-outer > .px-4 {
+    .front-cover-outer > .cover-center-block {
         padding-left: 0.6rem;
         padding-right: 0.6rem;
     }
@@ -1498,21 +1586,21 @@ body.light-backdrop .about-trigger-pill:focus-visible {
         text-indent: 0 !important;
     }
 
-    .front-cover-outer h1.gold-foil-text {
+    .front-cover-outer .cover-main-title {
         font-size: 0.82rem !important;
         letter-spacing: 0.04em !important;
         line-height: 1.22 !important;
         margin-bottom: 0.35rem !important;
     }
 
-    .front-cover-outer p.gold-foil-text.uppercase {
+    .front-cover-outer .cover-eyebrow {
         font-size: 0.44rem !important;
         letter-spacing: 0.09em !important;
         line-height: 1.25 !important;
         margin-bottom: 0.35rem !important;
     }
 
-    .front-cover-outer p.gold-foil-text.italic {
+    .front-cover-outer .cover-verse-quote {
         font-size: 0.58rem !important;
         letter-spacing: 0 !important;
         line-height: 1.22 !important;
@@ -1520,7 +1608,7 @@ body.light-backdrop .about-trigger-pill:focus-visible {
         text-wrap: balance;
     }
 
-    .front-cover-outer > .mb-3.gold-foil-text {
+    .front-cover-outer > .cover-bottom-emblem {
         max-width: 76%;
         font-size: 0.44rem !important;
         line-height: 1.5;
@@ -1566,11 +1654,11 @@ body.light-backdrop .about-trigger-pill:focus-visible {
 
 /* Very narrow phones */
 @media (max-width: 340px) and (orientation: portrait) {
-    .front-cover-outer > .mt-4 {
+    .front-cover-outer > .cover-top-emblem {
         display: none;
     }
 
-    .front-cover-outer p.gold-foil-text.italic {
+    .front-cover-outer .cover-verse-quote {
         font-size: 0.52rem !important;
     }
 }
@@ -1698,16 +1786,16 @@ body.light-backdrop .about-trigger-pill:focus-visible {
         padding: 15px 9% 19px !important;
     }
 
-    .front-cover-outer > .mt-4 {
+    .front-cover-outer > .cover-top-emblem {
         margin-top: 2px;
     }
 
-    .front-cover-outer > .mt-4 svg {
+    .front-cover-outer > .cover-top-emblem svg {
         width: 26px;
         height: 13px;
     }
 
-    .front-cover-outer > .px-4 {
+    .front-cover-outer > .cover-center-block {
         padding: 0;
     }
 
@@ -1716,20 +1804,20 @@ body.light-backdrop .about-trigger-pill:focus-visible {
         height: 16px !important;
     }
 
-    .front-cover-outer .my-4 {
+    .front-cover-outer .cover-gold-rule {
         width: 3rem;
         margin-top: 5px;
         margin-bottom: 5px;
     }
 
-    .front-cover-outer p.gold-foil-text.uppercase {
+    .front-cover-outer .cover-eyebrow {
         font-size: calc(0.36rem * var(--cover-text)) !important;
         line-height: 1.25 !important;
         letter-spacing: 0.08em !important;
         margin-bottom: 3px !important;
     }
 
-    .front-cover-outer h1.gold-foil-text {
+    .front-cover-outer .cover-main-title {
         font-size: calc(0.58rem * var(--cover-text)) !important;
         line-height: 1.3 !important;
         letter-spacing: 0.08em !important;
@@ -1738,7 +1826,7 @@ body.light-backdrop .about-trigger-pill:focus-visible {
         text-wrap: balance;
     }
 
-    .front-cover-outer p.gold-foil-text.italic {
+    .front-cover-outer .cover-verse-quote {
         font-size: calc(0.46rem * var(--cover-text)) !important;
         line-height: 1.25 !important;
         letter-spacing: 0 !important;
@@ -1746,7 +1834,7 @@ body.light-backdrop .about-trigger-pill:focus-visible {
         text-wrap: balance;
     }
 
-    .front-cover-outer > .mb-3.gold-foil-text {
+    .front-cover-outer > .cover-bottom-emblem {
         max-width: 74%;
         font-size: calc(0.35rem * var(--cover-text)) !important;
         line-height: 1.4 !important;
@@ -1811,10 +1899,7 @@ body.light-backdrop .about-trigger-pill:focus-visible {
     }
 }
 
-/* Phones & small tablets: the pages rest inside the cover (like on a laptop)
-   The stacks of page edges are 10px wide, but on a small book the cover margin is only about 4px,
-   so the edges stuck out beyond the cover. Here both stacks are dropped, so the cover frames the
-   left and right pages with nothing sticking out. */
+/* Phones & small tablets: the pages rest inside the cover */
 @media (max-width: 880px), (orientation: landscape) and (max-height: 500px) {
     .page-block-left {
         box-shadow: -4px 2px 8px rgba(0, 0, 0, 0.4);
@@ -1854,9 +1939,8 @@ body.light-backdrop .about-trigger-pill:focus-visible {
         transition-delay: 0ms !important;
     }
 }
-/* Closed book always sits perfectly straight on laptops and tablets.
-   (Phones already force this with their own !important rules above.)
-   It stops applying while the book is open or closing, so the open/close animations are untouched. */
+
+/* Closed book always sits perfectly straight on laptops and tablets */
 @media (min-width: 769px) and (min-height: 501px) {
     .book-wrapper:not(.is-open):not(.is-closing) {
         transform: translate3d(0%, -6%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
