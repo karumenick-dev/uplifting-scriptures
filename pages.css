@@ -1,0 +1,8 @@
+body { margin: 0 auto; max-width: 40rem; padding: 16px; background: #f6efdf; color: #2f241a; font: 1.15rem/1.65 Georgia, serif; }
+a { color: #7a3b12; }
+h1, h2 { line-height: 1.25; }
+h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+blockquote { margin: 0; padding-left: 16px; border-left: 3px solid #b8914a; }
+.ref { margin: 8px 0 0; font-weight: bold; }
+.button { display: inline-block; margin-top: 24px; padding: 10px 22px; border-radius: 999px; background: #4a2c1a; color: #fff; text-decoration: none; }
+footer { margin-top: 40px; font-size: .9rem; }
