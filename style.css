@@ -1907,3 +1907,5 @@ body.light-backdrop .about-trigger-pill:focus-visible {
         padding: 0.35rem 0.52rem 0.35rem 0.42rem !important;
     }
 }
+
+.verses-link { right: auto; left: max(12px, env(safe-area-inset-left)); text-decoration: none; }
