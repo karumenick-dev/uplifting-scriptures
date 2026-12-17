@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "build": "node tools/build-pages.mjs"
+  },
   "devDependencies": {
     "tailwindcss": "^3.4.19"
   }
